@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Breaking news headlines">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="{% static 'favicon.ico' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootswatch/5.3.7/pulse/bootstrap.min.css">
+    <title>News Pulse</title>
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <!-- Header -->
+        <header class="text-center mb-5">
+            <h1 class="display-3 text-primary fw-bold">News Pulse</h1>
+            <p class="lead text-muted">Your daily news digest</p>
+        </header>
+
+        <!-- News Grid -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for article in news_data %}
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ article.image }}" class="card-img-top" alt="News image" style="height: 180px; object-fit: cover;" onerror="this.src='{% static 'default-news.jpg' %}'">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ article.title }}</h5>
+                        <p class="card-text text-muted">{{ article.description|truncatechars:120 }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="{{ article.url }}" class="btn btn-primary btn-sm" target="_blank">Read More</a>
+                        <small class="text-muted float-end">{{ article.published_at|date:"M d, Y" }}</small>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-warning">No news articles found.</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-5 text-center text-muted">
+            <p>Powered by NewsAPI • Updated {{ current_time|date:"H:i" }}</p>
+        </footer>
+    </div>
+</body>
+</html>

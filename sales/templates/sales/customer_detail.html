@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ customer.full_name }} - Sales System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'sales:dashboard' %}">
+                <i class="fas fa-chart-line"></i> Sales System
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{% url 'sales:customer_list' %}">Customers</a>
+                <a class="nav-link" href="{% url 'sales:sales_report' %}">Reports</a>
+                <a class="nav-link" href="/admin/">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'sales:dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'sales:customer_list' %}">Customers</a></li>
+                <li class="breadcrumb-item active">{{ customer.full_name }}</li>
+            </ol>
+        </nav>
+
+        <!-- Customer Info Card -->
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h4><i class="fas fa-user"></i> Customer Information</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>ID:</strong> {{ customer.customer_id }}</p>
+                                <p><strong>Name:</strong> {{ customer.full_name }}</p>
+                                <p><strong>Email:</strong> {{ customer.email_address|default:"N/A" }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Complaints:</strong> 
+                                    {% if customer.no_of_complaints > 0 %}
+                                        <span class="badge bg-warning">{{ customer.no_of_complaints }}</span>
+                                    {% else %}
+                                        <span class="badge bg-success">0</span>
+                                    {% endif %}
+                                </p>
+                                <a href="/admin/sales/customer/{{ customer.customer_id }}/change/" class="btn btn-primary">
+                                    <i class="fas fa-edit"></i> Edit Customer
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Sales Summary</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <h3 class="text-primary">{{ sales_summary.total_sales|default:0 }}</h3>
+                        <p>Total Purchases</p>
+                        <h3 class="text-success">${{ sales_summary.total_amount|floatformat:2|default:0 }}</h3>
+                        <p>Total Spent</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales History -->
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-shopping-cart"></i> Purchase History</h5>
+            </div>
+            <div class="card-body">
+                {% if sales %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Purchase ID</th>
+                                <th>Item</th>
+                                <th>Price</th>
+                                <th>Date</th>
+                                <th>Company</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sale in sales %}
+                            <tr>
+                                <td>#{{ sale.purchase_id }}</td>
+                                <td>{{ sale.item_code.item }}</td>
+                                <td>${{ sale.total_amount|floatformat:2 }}</td>
+                                <td>{{ sale.date_of_payment|date:"M d, Y" }}</td>
+                                <td>
+                                    {% if sale.item_code.company %}
+                                        <a href="{% url 'sales:company_detail' sale.item_code.company.company_id %}">
+                                            {{ sale.item_code.company.company_name }}
+                                        </a>
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">This customer hasn't made any purchases yet.</p>
+                    <a href="/admin/sales/sale/add/" class="btn btn-primary">Add Sale</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

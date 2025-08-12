@@ -1,0 +1,10 @@
+total 1066
+drwx------.  5 u0_a361 u0_a361    3452 Aug 12 09:32 .
+drwx------. 17 u0_a361 u0_a361    3452 Aug 10 20:28 ..
+drwx------.  3 u0_a361 u0_a361    3452 Aug 12 09:30 gifted
+-rwx------.  1 u0_a361 u0_a361 1067008 Aug 12 08:29 gifted_db.sqlite
+-rw-------.  1 u0_a361 u0_a361       0 Aug 12 09:30 gifted_db.sqlite3
+-rwx------.  1 u0_a361 u0_a361     662 Aug 10 20:28 manage.py
+drwx------.  3 u0_a361 u0_a361    3452 Aug 12 09:17 netzro
+drwx------.  5 u0_a361 u0_a361    3452 Aug 10 21:08 sales
+-rw-------.  1 u0_a361 u0_a361       0 Aug 12 09:32 test

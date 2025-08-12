@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+	{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="A simple weather app">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootswatch/5.3.7/brite/bootstrap.min.css" integrity="sha512-vUEVlKv8R6q9Mr9FmSRAotAjwh8NQwDpyQ583+hDjxtwcMubsAefNc+vYxZPfqO6reIvqz3MeO2W0rS+Ez7Rqw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>WeatherApp</title>
+</head>
+<body>
+    <div class="container mt-5
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h1 class="h3 mb-0">🌤️ Weather App</h1>
+                    </div>
+                    <div class="card-body">
+                        <!-- Search Form -->
+                        <form method="post" class="mb-4">
+                            {% csrf_token %}
+                            <div class="input-group">
+                                <input type="text" 
+                                       class="form-control form-control-lg" 
+                                       name="city" 
+                                       placeholder="Enter city name..." 
+                                       required
+                                       {% if data.city %}value="{{ data.city }}"{% endif %}>
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    Get Weather
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Error Message -->
+                        {% if data.error %}
+                        <div class="alert alert-danger text-center">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            {{ data.error }}
+                        </div>
+                        {% endif %}
+
+                        <!-- Weather Data -->
+                        {% if data and not data.error %}
+                        <div class="weather-info">
+                            <!-- Location Header -->
+                            <div class="text-center mb-4">
+                                <h2 class="h4 text-primary">{{ data.city }}</h2>
+                                <p class="text-muted mb-0">{{ data.country }}</p>
+                                <small class="text-muted">{{ data.coordinates }}</small>
+                            </div>
+
+                            <!-- Main Weather Card -->
+                            <div class="card bg-light mb-3">
+                                <div class="card-body text-center">
+                                    <div class="row align-items-center">
+                                        <div class="col-6">
+                                            {% if data.icon %}
+                                            <img src="https:{{ data.icon }}" 
+                                                 alt="{{ data.main }}" 
+                                                 class="img-fluid mb-2"
+                                                 style="max-width: 80px;">
+                                            {% endif %}
+                                            <p class="mb-0 text-muted">{{ data.main }}</p>
+                                        </div>
+                                        <div class="col-6">
+                                            <h3 class="display-4 mb-0 text-primary">{{ data.temp }}°C</h3>
+                                            <p class="text-muted mb-0">Temperature</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Weather Details -->
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <div class="card h-100">
+                                        <div class="card-body text-center">
+                                            <h5 class="text-info">💧 Humidity</h5>
+                                            <p class="h4 mb-0">{{ data.humidity }}%</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <div class="card h-100">
+                                        <div class="card-body text-center">
+                                            <h5 class="text-warning">🌡️ Pressure</h5>
+                                            <p class="h4 mb-0">{{ data.pressure }} mb</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% elif not data.error %}
+                        <!-- Welcome Message -->
+                        <div class="text-center text-muted py-5">
+                            <i class="bi bi-search" style="font-size: 3rem;"></i>
+                            <h4 class="mt-3">Welcome to Weather App</h4>
+                            <p>Enter a city name above to get current weather information</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
