@@ -1,0 +1,54 @@
+
+<!-- templates/scraper/topic_detail.html -->
+{% extends 'nl_scraper_app/base.html' %}
+
+{% block title %}{{ topic.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="background: white; padding: 2rem; border: 1px solid #ddd; border-radius: 4px;">
+        <div style="margin-bottom: 1rem;">
+            <a href="{% url 'scraper:topic_list' %}" class="btn" style="font-size: 14px;">← Back to Topics</a>
+        </div>
+        
+        <h1 style="font-size: 1.5rem; margin-bottom: 1.5rem; line-height: 1.4;">{{ topic.title }}</h1>
+        
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 0.5rem 0; font-weight: 600; width: 120px;">Topic ID:</td>
+                <td style="padding: 0.5rem 0;"><code>{{ topic.topic_id }}</code></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 0.5rem 0; font-weight: 600;">URL:</td>
+                <td style="padding: 0.5rem 0;">
+                    <a href="{{ topic.url }}" target="_blank" style="word-break: break-all;">{{ topic.url }}</a>
+                </td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 0.5rem 0; font-weight: 600;">Scraped:</td>
+                <td style="padding: 0.5rem 0;">{{ topic.scraped_at|date:"M d, Y g:i A" }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 0.5rem 0; font-weight: 600;">Status:</td>
+                <td style="padding: 0.5rem 0;">
+                    {% if topic.is_featured %}
+                        <span style="background: #ffc107; color: #000; padding: 2px 8px; border-radius: 3px; font-size: 12px;">
+                            Featured Topic
+                        </span>
+                    {% else %}
+                        <span style="background: #6c757d; color: white; padding: 2px 8px; border-radius: 3px; font-size: 12px;">
+                            Regular Topic
+                        </span>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+        
+        <div style="margin-top: 2rem; text-align: right;">
+            <a href="{{ topic.url }}" target="_blank" class="btn btn-primary">
+                View on Nairaland →
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

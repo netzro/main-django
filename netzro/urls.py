@@ -9,5 +9,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('sales/', include('sales.urls')),
     path('weather/', include('weather_app.urls')),
-    path('', include('news_app.urls')),
+    path('newsapp/', include('news_app.urls')),
+    path('', include('nl_scraper_app.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

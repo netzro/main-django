@@ -27,9 +27,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "sales",
-    "gifted",
+    "news_app",
     "weather_app",
-    "news_app"
+    "nl_scraper_app",
+    #"gifted",
+    #"accounts",
 ]
 
 MIDDLEWARE = [
@@ -64,33 +66,34 @@ WSGI_APPLICATION = 'netzro.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# In your settings.py
 DATABASES = {
+    # Default database (PostgreSQL) - contains Django system models
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'default_db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'main_db',  # You can rename this to whatever you prefer
+        'USER': os.environ.get("DB_USER"),
+        'PASSWORD': os.environ.get("DB_PASSWORD"),
+        'HOST': os.environ.get("DB_HOST"),
+        'PORT': '5432',
     },
     'sales': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'sales',
+        'NAME': 'sales',  # You can rename this to whatever you prefer
         'USER': os.environ.get("DB_USER"),
         'PASSWORD': os.environ.get("DB_PASSWORD"),
         'HOST': os.environ.get("DB_HOST"),
         'PORT': '5432',
     },
-    'weather_db': {
+    'nl_scraper_app': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'weather_db',
+        'NAME': 'nl_scraper_db',  # You can rename this to whatever you prefer
         'USER': os.environ.get("DB_USER"),
         'PASSWORD': os.environ.get("DB_PASSWORD"),
         'HOST': os.environ.get("DB_HOST"),
         'PORT': '5432',
     },
-    
-    'gifted_db': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'gifted_db.sqlite',
-    }
-}
+ }
 
 # router file for multi_database
 DATABASE_ROUTERS = ['netzro.routers.DatabaseRouter']
@@ -143,3 +146,10 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# AUTH_USER_MODEL = 'accounts.User'
+
+# Authentication
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'home'
